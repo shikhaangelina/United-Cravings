@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>United Cravings Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    /* Base Reset & Typography */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f9f4e8;
+      color: #2d2d2d;
+      margin: 0;
+      padding: 2rem 1rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    h1, h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-align: center;
+      color: #4a3f35;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      padding: 1rem 2rem;
+      background: linear-gradient(135deg, #b68e52, #e9d8a6);
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(182, 142, 82, 0.35);
+      width: 100%;
+      max-width: 600px;
+    }
+
+    h2 {
+      font-size: 1.8rem;
+      margin-top: 2rem;
+    }
+
+    /* Container for the menu form */
+    form#menuForm {
+      width: 100%;
+      max-width: 600px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      padding: 1.5rem 2rem;
+      box-sizing: border-box;
+    }
+
+    .menu-section {
+      margin-bottom: 2rem;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0.6rem 0;
+      background: #fff9f0;
+      padding: 0.5rem 1rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(182, 142, 82, 0.15);
+    }
+
+    .item label {
+      flex: 1;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #5a4d3d;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 60px;
+      margin-left: 1rem;
+      border: 1.5px solid #b68e52;
+      border-radius: 10px;
+      padding: 0.3rem 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #5a4d3d;
+      box-shadow: inset 1px 1px 4px #f6e8b1;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="number"]:focus {
+      border-color: #e9d8a6;
+      outline: none;
+    }
+
+    /* Elegant Buttons */
+    .menu-buttons {
+      text-align: center;
+      margin-top: 2rem;
+    }
+
+    .menu-buttons button {
+      background: linear-gradient(135deg, #b68e52, #e9d8a6);
+      color: #2d2d2d;
+      border: none;
+      padding: 0.75rem 2rem;
+      margin: 0.5rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .menu-buttons button:hover {
+      background: linear-gradient(135deg, #9c7436, #c4aa6d);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 2.2rem;
+        padding: 1rem 1.5rem;
+      }
+
+      h2 {
+        font-size: 1.4rem;
+        margin-top: 1.5rem;
+      }
+
+      form#menuForm {
+        padding: 1rem 1.5rem;
+      }
+
+      .item label {
+        font-size: 0.95rem;
+      }
+
+      input[type="number"] {
+        width: 50px;
+        font-size: 0.9rem;
+      }
+    }
+    /* Menu items and inputs (unchanged from your code) */
+    .menu-buttons {
+      text-align: center;
+      margin-top: 2rem;
+      position: relative; /* for dropdown positioning */
+    }
+    .menu-buttons button {
+      background: linear-gradient(135deg, #b68e52, #e9d8a6);
+      color: #2d2d2d;
+      border: none;
+      padding: 0.75rem 2rem;
+      margin: 0.5rem;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      position: relative;
+    }
+    .menu-buttons button:hover {
+      background: linear-gradient(135deg, #9c7436, #c4aa6d);
+      transform: translateY(-2px);
+    }
+
+    /* Dropdown menu */
+    #paymentOptions {
+      display: none;
+      position: absolute;
+      top: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      padding: 0.5rem 0;
+      width: 200px;
+      z-index: 100;
+      font-weight: 600;
+      color: #5a4d3d;
+    }
+    #paymentOptions.show {
+      display: block;
+    }
+    #paymentOptions div {
+      padding: 0.8rem 1.5rem;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #paymentOptions div:hover {
+      background-color: #f0e7c7;
+    }
+    #paymentOptions div i {
+      font-size: 1.2rem;
+      color: #b68e52;
+    }
+
+  </style>
+</head>
+<body>
+<h1>United Cravings Menu</h1>
+
+  <form id="menuForm">
+
+    <!-- Fried Chicken Section -->
+    <div class="menu-section">
+      <h2>FRIED CHICKEN</h2>
+      <div class="item"><input type="checkbox" value="Legs|59"><label>Legs - ₹59</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Wings|49"><label>Wings - ₹49</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Popcorn|79"><label>Popcorn - ₹79</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Nuggets|79"><label>Nuggets - ₹79</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Strips|99"><label>Strips - ₹99</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+    <!-- Wraps Section -->
+    <div class="menu-section">
+      <h2>WRAPS</h2>
+      <div class="item"><input type="checkbox" value="Chicken Wrap|89"><label>Chicken Wrap - ₹89</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Veg Wrap|69"><label>Veg Wrap - ₹69</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+    <!-- Burgers Section -->
+    <div class="menu-section">
+      <h2>BURGERS</h2>
+      <div class="item"><input type="checkbox" value="Chicken Burger (Tawa)|79"><label>Chicken Burger (Tawa) - ₹79</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="BBQ Chicken Burger|89"><label>BBQ Chicken Burger - ₹89</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Chicken Garlic Burger|79"><label>Chicken Garlic Burger - ₹79</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Zinger Chicken Burger|99"><label>Zinger Chicken Burger - ₹99</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Veg Burger|59"><label>Veg Burger - ₹59</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+    <!-- Mocktails Section -->
+    <div class="menu-section">
+      <h2>MOCKTAILS</h2>
+      <div class="item"><input type="checkbox" value="Lemonade|59"><label>Lemonade - ₹59</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Green Apple|59"><label>Green Apple - ₹59</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Strawberry|59"><label>Strawberry - ₹59</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Virgin|59"><label>Virgin - ₹59</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+    <!-- Scoops Section -->
+    <div class="menu-section">
+      <h2>SCOOPS</h2>
+      <div class="item"><input type="checkbox" value="Vanilla Scoop|29"><label>Vanilla - ₹29</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Butterscotch Scoop|29"><label>Butterscotch - ₹29</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Strawberry Scoop|29"><label>Strawberry - ₹29</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Chocolate Scoop|39"><label>Chocolate - ₹39</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+    <!-- Waffles Section -->
+    <div class="menu-section">
+      <h2>WAFFLES</h2>
+      <div class="item"><input type="checkbox" value="Triple Chocolate Waffle|119"><label>Triple Chocolate - ₹119</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Naked Nutella Waffle|119"><label>Naked Nutella - ₹119</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Biscoff Waffle|109"><label>Biscoff - ₹109</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Chocolate Overload Waffle|99"><label>Chocolate Overload - ₹99</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+    <!-- Maggie Section -->
+    <div class="menu-section">
+      <h2>MAGGIE</h2>
+      <div class="item"><input type="checkbox" value="Veg Maggie|29"><label>Veg Maggie - ₹29</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Egg Maggie|39"><label>Egg Maggie - ₹39</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Chicken Maggie|49"><label>Chicken Maggie - ₹49</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+    <!-- Fries Section -->
+    <div class="menu-section">
+      <h2>FRIES</h2>
+      <div class="item"><input type="checkbox" value="Salted Fries|49"><label>Salted Fries - ₹49</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Peri Peri Fries|59"><label>Peri Peri Fries - ₹59</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+    <!-- Shakes Section -->
+    <div class="menu-section">
+      <h2>SHAKES</h2>
+      <div class="item"><input type="checkbox" value="Vanilla Shake (Milk)|69"><label>Vanilla - ₹69</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Strawberry Shake (Milk)|69"><label>Strawberry - ₹69</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Chocolate Shake (Milk)|69"><label>Chocolate - ₹69</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Oreo Shake (Milk)|99"><label>Oreo - ₹99 / ₹109 (Thick)</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Kit Kat Shake (Milk)|99"><label>Kit Kat - ₹99</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Choco Brownie Shake (Milk)|109"><label>Choco Brownie - ₹109 / ₹119 (Thick)</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Butterscotch Shake (Milk)|69"><label>Butterscotch - ₹69</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+    <!-- Sandwich Section -->
+    <div class="menu-section">
+      <h2>SANDWICH</h2>
+      <div class="item"><input type="checkbox" value="Chicken Sandwich|89"><label>Chicken Sandwich - ₹89</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Chicken Zinger Sandwich|79"><label>Chicken Zinger Sandwich - ₹79</label><input type="number" min="1" value="1" /></div>
+      <div class="item"><input type="checkbox" value="Paneer Sandwich|69"><label>Paneer Sandwich - ₹69</label><input type="number" min="1" value="1" /></div>
+    </div>
+
+  
+  <!-- ORDER BUTTONS AT BOTTOM -->
+ <div class="menu-buttons">
+      <button type="button" id="whatsappBtn" onclick="placeOrderOnWhatsApp()">
+        <i class="fab fa-whatsapp"></i>
+        <span>Order on WhatsApp</span>
+      </button>
+
+      <button type="button" id="payNowBtn">
+        <i class="fas fa-wallet"></i>
+        <span>Pay Online</span>
+        <i class="fas fa-caret-down" style="margin-left: 6px;"></i>
+      </button>
+
+      <!-- Dropdown menu for payment options -->
+      <div id="paymentOptions">
+        <div onclick="redirectToUPI('googlepay')"><i class="fab fa-google-pay"></i> Google Pay</div>
+        <div onclick="redirectToUPI('phonepe')"><i class="fas fa-mobile-alt"></i> PhonePe</div>
+        <div onclick="redirectToUPI('paytm')"><i class="fas fa-wallet"></i> Paytm</div>
+      </div>
+    </div>
+  </form>
+
+<script>
+  // Toggle dropdown visibility
+  const payNowBtn = document.getElementById('payNowBtn');
+  const paymentOptions = document.getElementById('paymentOptions');
+
+  payNowBtn.addEventListener('click', (e) => {
+    e.stopPropagation(); // Prevent event bubbling to document
+    paymentOptions.classList.toggle('show');
+  });
+
+  // Close dropdown if clicked outside
+  document.addEventListener('click', () => {
+    paymentOptions.classList.remove('show');
+  });
+
+  // Redirect to payment URLs based on selected option
+  function redirectToUPI(option) {
+    let paymentURL = "";
+    switch(option) {
+      case 'googlepay':
+        paymentURL = "boodidhabunny4@oksbi"; // Replace with actual payment link
+        break;
+      case 'phonepe':
+        paymentURL = "9391891907-df28@ybl"; // Replace with actual payment link
+        break;
+      case 'paytm':
+        paymentURL = "9391891907@ptyes"; // Replace with actual payment link
+        break;
+      default:
+        paymentURL = "9391891907-df28@ybl"; // fallback
+    }
+    window.open(paymentURL, "_blank");
+  }
+
+  // WhatsApp order function (you can fix your previous issues here)
+  function placeOrderOnWhatsApp() {
+    const phoneNumber = "917036638497";
+    const form = document.getElementById("menuForm");
+    const items = form.querySelectorAll(".item");
+    let orderMessage = "*United Cravings Order 🧾*\n\n";
+    let orderList = [];
+    let total = 0;
+
+    items.forEach(item => {
+      const checkbox = item.querySelector('input[type="checkbox"]');
+      const qtyInput = item.querySelector('input[type="number"]');
+      if (checkbox.checked) {
+        const [itemName, pricestr] = checkbox.value.split("|");
+        const quantity = parseInt(qtyInput.value) || 1;
+        const price = parseInt(pricestr);
+        const itemTotal = price * quantity;
+
+        orderList.push(`${itemName} x ${quantity} = ₹${itemTotal}`);
+        total += itemTotal;
+      }
+    });
+
+    if (orderList.length === 0) {
+      alert("Please select at least one item to order.");
+      return;
+    }
+    const message = `Hello United Cravings! I'd like to place the following order:\n\n${orderList.join("\n")}\n\nTotal: ₹${total}\n\nPlease confirm availability.`;
+    const encodedMessage = encodeURIComponent(message);
+    const whatsappURL = `https://wa.me/917036638497?text=${encodedMessage}`;
+    window.open(whatsappURL, "_blank");
+  }
+</script>
+</body>
+</html>

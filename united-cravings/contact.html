@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <title>Contact Us | United Cravings</title>
+  <style>
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: #f7f2ec;
+      color: #5c3d2e;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav {
+      background: #f8e9d6;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-img {
+      height: 50px;
+      margin-right: 10px;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #7c4c2a;
+    }
+     .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    .nav-links li a {
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    ul li a {
+      font-weight: 600;
+      font-family: 'Montserrat', sans-serif;
+      color: #5c3d2e;
+      text-decoration: none;
+      font-size: 1rem;
+    }
+    ul li.active a,
+    ul li a:hover {
+      color: #a08866;
+    }
+
+    .contact-section {
+      background-image: url('images/contact-bg.jpg');
+      background-size: cover;
+      background-position: center;
+      padding: 80px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .overlay {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 12px;
+      color: #5c3d2e;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+    }
+
+    .overlay h2 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 14px 18px;
+      margin-bottom: 20px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1rem;
+    }
+
+    form textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    form button {
+      background-color: #7c6445;
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      padding: 14px 0;
+      width: 100%;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    form button:hover {
+      background-color: #5c3d2e;
+    }
+
+    .whatsapp-icon-bg {
+      background-color: #f1e7db;
+      color: #25D366;
+      padding: 8px;
+      border-radius: 50%;
+      margin-right: 10px;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-family: 'Montserrat', sans-serif;
+      color: #5c3d2e;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-left">
+        <img src="images.png" alt="United Cravings Logo" class="logo-img" />
+        <div class="logo-text">United Cravings</div>
+      </div>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li class="active"><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="contact-section">
+    <div class="overlay">
+      <h2>Contact Us</h2>
+      <form id="bookingForm" onsubmit="sendWhatsApp(); return false;">
+        <input type="text" placeholder="Your Name" id="name" required />
+        <input type="tel" placeholder="Phone Number" id="phone" required />
+        <input type="text" placeholder="Item(s) to Book" id="items" required />
+        <textarea placeholder="Special Requests" id="message"></textarea>
+        <button type="submit">
+          <span class="whatsapp-icon-bg"><i class="fab fa-whatsapp"></i></span>
+          Send via WhatsApp
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 United Cravings. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function sendWhatsApp() {
+      const name = document.getElementById("name").value;
+      const phone = document.getElementById("phone").value;
+      const items = document.getElementById("items").value;
+      const message = document.getElementById("message").value;
+
+      const text = encodeURIComponent(
+    `Name: ${name}\nPhone: ${phone}\nItems: ${items}\nSpecial Requests: ${message}`
+  );
+
+  const url = `https://wa.me/917036638497?text=${text}`;
+  window.open(url, "_blank");
+}
+  </script>
+</body>
+</html>

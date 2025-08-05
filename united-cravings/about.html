@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us | United Cravings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: 'Roboto', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #fffaf3;
+      color: #333;
+    }
+    header nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #f8e9d6;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      margin: auto;
+      padding: 15px 20px;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      font-weight: bold;
+      color: #6b4f4f;
+    }
+    nav img {
+      height: 50px;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    .nav-links li a {
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+    }
+    .about-section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .about-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+    }
+    .about-text {
+      flex: 1;
+      font-size: 1.1rem;
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: #a47148;
+      margin-bottom: 1rem;
+    }
+    .vertical-images {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-top: 40px;
+}
+
+.vertical-images img {
+  width: 90%;
+  max-width: 600px;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vertical-images img:hover {
+  transform: scale(1.02);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+}
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: #f8e9d6;
+      font-size: 0.9rem;
+      color: #6b4f4f;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">
+        <img src="images.png" alt="United Cravings Logo" style="height: 40px; vertical-align: middle; margin-right: 10px;">
+        United Cravings
+      </div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="about-section">
+    <div class="about-container">
+      <div class="about-text">
+        <h2>About United Cravings</h2>
+        <p>Welcome to <strong>United Cravings</strong> — where flavors unite and cravings come to life. Our café is designed to bring people together over rich, comforting, and creatively crafted meals. With warm interiors, gentle lighting, and a vibe that invites relaxation, our space is as much a treat to the eyes as our dishes are to the taste buds.</p>
+        <p>We believe food is an experience, not just a necessity. Our menu is a carefully curated blend of comfort classics and modern fusion, made with fresh ingredients and a whole lot of love. Whether you're sipping coffee, indulging in desserts, or enjoying a full meal — you’ll always find something to delight in.</p>
+        <p>Our interiors are designed with soft earthy tones, vintage café charm, and of cozy corners — making United Cravings perfect for a quick bite, a long chat, or a solo date with your favorite book.</p>
+        <p>We’re more than a café — we’re a community space, a creative corner, and a daily destination for food lovers and explorers alike. Come experience it for yourself.</p>
+      </div>
+      <div class="about-image">
+        <img src="images7.jpg" alt="United Cravings Interior" />
+      </div>
+    </div>
+    <div class="vertical-images">
+  <img src="images4.jpg" alt="Cafe Interior 1">
+  <img src="images5.jpg" alt="Cafe Interior 2">
+  <img src="images6.jpg" alt="Cafe Interior 3">
+</div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 United Cravings. All rights reserved.</p>
+  </footer>
+</body>
+</html>

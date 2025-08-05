@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+  <title>United Cravings | Home</title>
+  <style>
+    /* --- Reset and base styles --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f7f2ec;
+      color: #5c3d2e;
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: #5c3d2e;
+      transition: color 0.3s ease;
+    }
+    a:hover {
+      color: #a08866;
+    }
+.navbar, header {
+  background-color:#f5f0e6; /* light beige */
+}
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 20px;
+    }
+    .logo img {
+      height: 50px;
+    }
+    .logo-text {
+  font-family: 'Playfair Display', serif; /* modern & clean */
+  font-weight: 700;
+  font-size: 1.8rem;
+  letter-spacing: 2px;
+  color: #5c3d2e;
+  vertical-align: middle;
+}
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+    .nav-links li a {
+      font-weight: 600;
+      font-size: 1rem;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* --- Hero Banner --- */
+    .hero-banner {
+      background: url('images/hero-bg.jpg') center center / cover no-repeat;
+      height: 90vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #f5f0e6;
+      position: relative;
+      padding: 0 20px;
+    }
+    .hero-banner::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(92, 61, 46, 0.7);
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 700px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+    .hero-content p {
+      font-weight: 400;
+      font-size: 1.8rem;
+      font-style: italic;
+      font-family: 'Poppins', sans-serif;
+    }
+    .btn-primary {
+      margin-top: 40px; /* moves button down */
+      padding: 12px 30px;
+      background-color: #a08866;
+      color: white;
+      border: none;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #7c6644;
+    }
+
+    /* --- Welcome Section --- */
+    .welcome-section {
+      max-width: 900px;
+      margin: 50px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .welcome-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: #7c4c2a;
+    }
+    .welcome-section p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.3rem;
+      color: #a08866;
+      font-style: italic;
+      margin-bottom: 35px;
+    }
+
+    /* --- Featured Menu --- */
+    .featured-menu {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      justify-content: space-around;
+      gap: 25px;
+      padding: 0 20px 50px;
+    }
+    .menu-item {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 30%;
+      text-align: center;
+      padding: 20px;
+    }
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px 10px 0 0;
+    }
+    .menu-item h3 {
+      margin: 15px 0 10px;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #5c3d2e;
+    }
+    .menu-item p {
+      color: #7c4c2a;
+      font-style: italic;
+      font-family: 'Poppins', sans-serif;
+    }
+    .menu-item .price {
+      margin-top: 10px;
+      font-weight: 600;
+      color: #a08866;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* --- Services Section --- */
+    .services-section {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      padding: 0 20px;
+      text-align: center;
+    }
+    .services-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #7c4c2a;
+    }
+    .services-list {
+      display: flex;
+      justify-content: space-around;
+      gap: 20px;
+    }
+    .service {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      width: 30%;
+    }
+    .service i {
+      font-size: 2.5rem;
+      color: #a08866;
+      margin-bottom: 15px;
+    }
+    .service h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .service p {
+      font-style: italic;
+      color: #5c3d2e;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    /* --- Footer --- */
+    footer {
+      background: #7c4c2a;
+      color: #f7f2ec;
+      text-align: center;
+      padding: 20px 0;
+    }
+    footer p {
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+    }
+
+    /* --- Responsive --- */
+    @media(max-width: 900px) {
+      .featured-menu {
+        flex-direction: column;
+        align-items: center;
+      }
+      .menu-item, .service {
+        width: 90%;
+        margin-bottom: 25px;
+      }
+      .services-list {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+
+  <header class="site-header">
+    <nav class="navbar">
+      <div class="logo">
+  <img src="images.png" alt="United Cravings Logo" style="height: 40px; vertical-align: middle; margin-right: 10px;">
+  <span class="logo-text">United Cravings</span>
+</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+<!-- Hero Banner -->
+  <section class="hero-banner">
+  <div class="hero-content">
+    <h1>United Cravings</h1>
+    <p>Satisfy Every Craving - One Bite at a Time</p>
+    <a href="menu.html" class="btn-primary">
+  Explore Menu <i class="fa-solid fa-utensils"></i>
+</a>
+  </div>
+</section>
+
+  <!-- Welcome Section -->
+  <section class="welcome-section">
+    <h2>Welcome to United Cravings</h2>
+    <p>Experience an exquisite blend of taste and ambiance, where every dish is crafted to delight your senses.</p>
+  </section>
+
+  <!-- Featured Menu -->
+  <section class="featured-menu">
+    <div class="menu-item">
+      <img src="images1.jpg" alt="Zinger Burger" />
+    <h3>Zinger Burger</h3>
+    <p>Our signature crispy chicken burger with bold spices and creamy mayo in a soft bun.</p>
+    <div class="price">₹99</div>
+    </div>
+    <div class="menu-item">
+      <img src="images2.jpg" alt="Fried Chicken" />
+    <h3>Fried Chicken</h3>
+    <p>Golden, crunchy, and juicy fried chicken seasoned with our special blend of herbs.</p>
+    <div class="price">₹49-99</div>
+    </div>
+    <div class="menu-item">
+      <img src="images3.jpg" alt="Wraps" />
+    <h3>Wraps</h3>
+    <p>Stuffed with tender chicken, fresh veggies, and signature sauces wrapped in a warm tortilla.</p>
+    <div class="price">₹69-89</div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services-section">
+    <h2>Our Services</h2>
+    <div class="services-list">
+      <div class="service">
+        <i class="fa-solid fa-utensils"></i>
+        <h3>Dine-In</h3>
+        <p>Enjoy a cozy dining experience with elegant interiors and ambient lighting.</p>
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <h3>Takeaway</h3>
+        <p>Order your favorites to-go with fast and secure packaging.</p>
+      </div>
+      <div class="service">
+        <i class="fa-solid fa-truck"></i>
+        <h3>Delivery</h3>
+        <p>Get your cravings delivered fresh right to your doorstep.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 United Cravings. All rights reserved.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
